@@ -1,0 +1,27 @@
+name: 'Configurar Node.js e Dependências'
+description: 'Instala o Node.js com cache e executa npm ci no diretório do projeto'
+
+inputs:
+  node-version:
+    description: 'Versão do Node.js'
+    required: false
+    default: '20'
+  working-directory:
+    description: 'Diretório onde está o package.json'
+    required: false
+    default: 'Secure-Delivery-Pipeline'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Configurar Node.js e npm
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: 'npm'
+        cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+
+    - name: Instalar dependências
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm ci
