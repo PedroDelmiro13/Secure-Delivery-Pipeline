@@ -64,7 +64,6 @@ jobs:
 
       - name: Verificando integridade do código com o lint
         run: npm run lint
-        continue-on-error: true
 
   dast:
     name: DAST - OWASP ZAP
