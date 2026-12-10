@@ -9,7 +9,7 @@ inputs:
   working-directory:
     description: 'Diretório onde está o package.json'
     required: false
-    default: 'Secure-Delivery-Pipeline'
+    default: '.'
 
 runs:
   using: 'composite'

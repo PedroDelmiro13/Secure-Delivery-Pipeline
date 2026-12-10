@@ -4,12 +4,11 @@ on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
   workflow_dispatch:
-  
+
 permissions:
   contents: read
 
@@ -23,10 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint, sast]
     timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: Secure-Delivery-Pipeline
 
     steps:
       - name: Checkout do código
@@ -50,20 +45,15 @@ jobs:
       - name: Checkout do código
         uses: actions/checkout@v4
 
-      
       - name: Executar Semgrep
         uses: semgrep/semgrep-action@v1
         with:
           config: auto
-    
+
   lint:
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: Secure-Delivery-Pipeline
 
     steps:
       - name: Checkout do código
@@ -75,16 +65,12 @@ jobs:
       - name: Verificando integridade do código com o lint
         run: npm run lint
         continue-on-error: true
-    
+
   dast:
     name: DAST - OWASP ZAP
     runs-on: ubuntu-latest
     needs: [build-test]
     timeout-minutes: 15
-
-    defaults:
-      run:
-        working-directory: Secure-Delivery-Pipeline
 
     steps:
       - name: Checkout do código
@@ -94,7 +80,7 @@ jobs:
         uses: ./.github/actions/setup-app
 
       - name: Subir a aplicação e esperar ela responder
-        run: |
+        run: 
           npm start &
           npx --yes wait-on http://localhost:3000/health -t 60000
 
